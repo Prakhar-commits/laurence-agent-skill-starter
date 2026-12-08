@@ -1,0 +1,19 @@
+[project]
+name = "amazon-ads-analyst-eval"
+version = "0.1.0"
+description = "Unofficial Agent Skill for Amazon advertising analysis, plus eval kit"
+requires-python = ">=3.11"
+dependencies = ["pandas", "numpy", "pyyaml", "mcp>=1.2", "anthropic"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "evals"]
+testpaths = ["evals", "tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

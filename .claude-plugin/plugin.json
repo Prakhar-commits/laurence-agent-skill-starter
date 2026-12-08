@@ -1,0 +1,8 @@
+{
+  "name": "amazon-ads-analyst",
+  "version": "0.1.0",
+  "description": "Unofficial community Agent Skill: compute and interpret Amazon advertising numbers the Laurence way. Installs the skill and the Laurence docs and data MCP servers.",
+  "author": { "name": "Prakhar Bansal" },
+  "license": "MIT",
+  "keywords": ["amazon-ads", "acos", "roas", "tacos", "mcp", "skill"]
+}

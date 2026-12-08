@@ -1,0 +1,7 @@
+date,change_type,campaign,target,old_value,new_value,reason
+2026-11-02,keyword_paused,SP | Measuring Cups | Broad,cheap measuring cups,enabled,paused,CVR below breakeven at current CPC
+2026-11-09,bid_change,SP | Measuring Cups | Exact,measuring cups,1.05,0.79,CPC above ceiling
+2026-11-09,bid_change,SP | Measuring Cups | Exact,measuring cups and spoons set,1.10,0.83,CPC above ceiling
+2026-11-09,bid_change,SP | Measuring Cups | Broad,stainless measuring cups,1.02,0.77,CPC above ceiling
+2026-11-12,negative_keyword_added,SP | Knife | Broad,japanese chef knife,,negative exact,no sales after 300+ clicks
+2026-11-18,keyword_added,SP | Skillet | Exact,cast iron frying pan,,1.20,high SQP purchase share

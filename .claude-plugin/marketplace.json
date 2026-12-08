@@ -1,0 +1,12 @@
+{
+  "name": "amazon-ads-analyst-marketplace",
+  "description": "Unofficial community skill for Amazon advertising analysis.",
+  "owner": { "name": "Prakhar Bansal" },
+  "plugins": [
+    {
+      "name": "amazon-ads-analyst",
+      "source": "./",
+      "description": "Unofficial Agent Skill for Amazon advertising analysis, with Laurence MCP config."
+    }
+  ]
+}

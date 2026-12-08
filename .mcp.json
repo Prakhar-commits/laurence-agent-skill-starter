@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "laurence-docs": {
+      "type": "http",
+      "url": "https://www.laurence.com/docs/mcp"
+    },
+    "laurence": {
+      "type": "http",
+      "url": "https://mcp.laurence.com/mcp"
+    }
+  }
+}
