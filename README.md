@@ -8,74 +8,79 @@
 AI assistants are good at reading an ads report and bad at the quiet traps in it. This skill gives them the rules so
 they answer like an experienced Amazon ads analyst, and show their working.
 
+## Quick start (copy, paste, done)
+
+**In Claude Code**, paste these two lines (one at a time):
+
+```
+/plugin marketplace add Prakhar-commits/laurence-agent-skill-starter
+/plugin install amazon-ads-analyst@amazon-ads-analyst-marketplace
+```
+
+**Or paste this to any Claude (Claude Code, claude.ai, Desktop) and let it do the work:**
+
+```
+Install the "amazon-ads-analyst" skill from https://github.com/Prakhar-commits/laurence-agent-skill-starter
+(the skill folder is skills/amazon-ads-analyst). Then use it to answer my Amazon Ads questions.
+Wait for me to attach my Amazon Ads CSV exports.
+```
+
+**ChatGPT, Cursor, Gemini or anything else:** open
+[`dist/amazon-ads-analyst-paste.md`](dist/amazon-ads-analyst-paste.md), copy all of it, and paste it into the tool's
+custom instructions (or at the start of a chat). **claude.ai app:** upload
+[`dist/amazon-ads-analyst.zip`](dist/amazon-ads-analyst.zip) under Settings > Skills.
+
+Then attach your Amazon Ads CSV exports (Search term report, Campaign report, and a Seller Central Sales Dashboard
+for total sales) and ask a question:
+
+- "What's my overall ROAS and ACOS? Which search terms are wasting money?"
+- "Sales look weak the last few days. Should I cut bids?"
+- "My margin is 30%. What's the most I can pay per click on this keyword?"
+- "Compare these two ad groups. Which made more profit?"
+- "What's my TACOS?"
+
+No API keys needed. If you're a Laurence customer you can also connect their MCP for live data (see below).
+
 ## What it does
 
-Load it, then ask normal questions about your Amazon ads. It makes the assistant:
+AI assistants are good at reading an ads report and bad at the quiet traps in it. This skill gives them the rules so
+they answer like an experienced Amazon ads analyst and show their working. It makes the assistant:
 
 - **Calculate ROAS, ACOS, CPC and TACOS from totals**, not by averaging daily or per-row figures (the most common error).
 - **Report changes in percentage points**: TACOS 10% to 12% is +2.0 pt, not "+20%".
 - **Warn about days that haven't settled.** Amazon keeps adding orders for about 6 days, so yesterday always looks worse than it will. It won't tell you to cut bids because of that.
-- **Judge by profit, not ACOS targets.** It works out breakeven ROAS (1 / margin), your max cost per click, and max cost to win a customer, and it states the assumptions it makes.
+- **Judge by profit, not ACOS targets.** It works out breakeven ROAS (1 / margin), your max cost per click, and max cost to win a customer, and states the assumptions it makes.
 - **Treat spend with no sales as "ACOS undefined"**, rank the wasteful search terms, and suggest a click threshold before you negate.
 - **Catch reporting quirks**: Sponsored Brands uses a 14-day window (no 7-day), restated spend can be negative, missing data is not zero, "SP-API" is not Sponsored Products.
 - **Answer in one shape**: the number first, then "How computed", then "Caveats".
 
-Example: ask "TACOS went from 17.9% to 22.8%, how much is that?" and the answer is "+5.0 pt", with the working and the
-caveat about days where sales data was missing.
-
-## Use it in 3 steps
-
-**1. Get your data.** Either export reports from the Amazon Ads console (Search term report, Campaign report, and a
-Seller Central Business Report or Sales Dashboard for total sales), or, if you're a Laurence customer, connect their MCP
-(below). Both the older and the newer console export formats work, in any currency.
-
-**2. Add the skill** (pick the one that matches your tool):
-
-| Your tool | What to do |
-|---|---|
-| **Claude (claude.ai or Desktop app)** | Settings > Skills (under Capabilities) > upload [`dist/amazon-ads-analyst.zip`](dist/amazon-ads-analyst.zip). |
-| **Claude Code** | `/plugin marketplace add Prakhar-commits/laurence-agent-skill-starter` then `/plugin install amazon-ads-analyst --marketplace Prakhar-commits/laurence-agent-skill-starter`. Or copy `skills/amazon-ads-analyst` into `~/.claude/skills/`. |
-| **ChatGPT, Cursor, Gemini, Codex, any other AI** | Open [`dist/amazon-ads-analyst-paste.md`](dist/amazon-ads-analyst-paste.md), copy everything, and paste it into the tool's custom instructions / rules / project instructions (or at the start of the chat). |
-
-**3. Ask.** Attach your CSV exports to the chat and ask, for example:
-
-- "What's my overall ROAS and ACOS? Which search terms are wasting money?"
-- "Should I cut bids? Sales look weak the last few days."
-- "My margin is 30%. What's the most I can pay per click on this keyword?"
-- "Compare these two ad groups. Which made more profit?" (tell it each group's margin)
-- "What's my TACOS?" (attach the sales dashboard too)
-
-It will ask for your margin (price, Amazon fees, cost of goods) when a profit verdict needs it. It doesn't need API keys.
+It asks for your margin (price, Amazon fees, cost of goods) when a profit verdict needs it.
 
 ### Optional: live data with Laurence (customers only)
 
-Laurence has a read-only MCP server that lets your assistant fetch account data itself, and a public docs server.
+Laurence has a read-only MCP server so your assistant can fetch account data itself, and a public docs server. The
+plugin above sets up both. To add them by hand in Claude Code:
 
 ```bash
 claude mcp add --transport http laurence-docs https://www.laurence.com/docs/mcp     # public, anyone
 claude mcp add --transport http laurence https://mcp.laurence.com/mcp                # needs a Laurence login, then run /mcp
-# token instead of OAuth: add  --header "Authorization: Bearer lmcp_..."
 ```
-In claude.ai: Settings > Connectors > Add custom connector > paste `https://mcp.laurence.com/mcp`. Other tools: see
-Laurence's [Connect with MCP](https://www.laurence.com/docs/laurence-for-agents/mcp.md) page. The plugin installs both
-servers for you.
-
-> The live Laurence MCP is **untested** here (no customer login). The skill discovers tool names at runtime and never
-> hard-codes them.
+In claude.ai: Settings > Connectors > Add custom connector > `https://mcp.laurence.com/mcp`. Other tools: Laurence's
+[Connect with MCP](https://www.laurence.com/docs/laurence-for-agents/mcp.md) page. The live MCP is **untested** here (no
+customer login).
 
 ### Troubleshooting
-- **The assistant doesn't seem to use it:** mention it ("use the amazon-ads-analyst skill") or use the paste version.
-- **Numbers don't match the console:** check the date range and attribution window (7-day vs 14-day) and whether your
+- **The assistant doesn't seem to use it:** say "use the amazon-ads-analyst skill", or use the paste version.
+- **Numbers don't match the console:** check the date range, the attribution window (7-day vs 14-day) and whether your
   export includes halo sales. The answer's "How computed" line shows what it used.
 - **It says it can't judge recent days:** the search term report has no daily split. Attach a daily or campaign report.
-- **It asks for your margin:** reply with price, Amazon fees and cost of goods (or a CM2% figure).
-- **Your data stays with you:** nothing here uploads anything; the files go only to the AI tool you attach them to.
+- **Privacy:** nothing here uploads anything; your files go only to the AI tool you attach them to.
 
 ## Where you can use it
 
 | Where | How | Notes |
 |---|---|---|
-| **Claude Code** | Install the plugin, or copy the folder to `~/.claude/skills/` | Loads automatically when you ask about ads. |
+| **Claude Code** | Plugin (above), or copy the folder to `~/.claude/skills/` | Loads automatically when you ask about ads. |
 | **Claude apps (claude.ai, Desktop)** | Upload `dist/amazon-ads-analyst.zip` as a skill | Attach CSV exports in the chat. |
 | **Claude API / Agent SDK** | Put the paste file in the system prompt | This is how `run_eval.py --runner api` does it. |
 | **ChatGPT, Cursor, VS Code, Codex, Grok, others** | Paste `dist/amazon-ads-analyst-paste.md` into their instructions | Plain Markdown; no skill loader needed. Only tested with Claude. |
@@ -102,7 +107,7 @@ servers for you.
 | Run the evals | Anyone | An Anthropic API key (`--runner api`, a few dollars) **or** a logged-in Claude Code CLI (`--runner claude-code`, no key) |
 | Grade prose answers (`--judge`) | Anyone | Anthropic API key |
 
-## Quickstart: run the evals
+## For developers: run the evals
 
 ```bash
 pip install -e . pytest          # or: uv sync
